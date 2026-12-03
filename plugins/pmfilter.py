@@ -933,8 +933,10 @@ async def cb_handler(client: Client, query: CallbackQuery):
             if query.message.chat.type == enums.ChatType.PRIVATE:
                 try:
                     await query.message.delete()
-                except MessageDeleteForbidden:
-                    pass
+                except Exception as delete_error:
+                    # The bot may not be allowed to delete this prompt (for example,
+                    # when it was sent by another account). Keep the verified flow alive.
+                    logger.debug("Could not delete checksub prompt; leaving it in chat: %s", delete_error)
         except Exception as e:
             logger.exception("Force-join callback check failed; keeping file locked: %s", e)
             await query.answer("Membership check abhi nahi ho paaya. Dobara try karein.", show_alert=True)
