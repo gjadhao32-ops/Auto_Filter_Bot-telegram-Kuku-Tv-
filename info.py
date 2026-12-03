@@ -50,9 +50,9 @@ ADMINS = [int(admin) if id_pattern.search(admin) else admin for admin in environ
 CHANNELS = [int(ch) if id_pattern.search(ch) else ch for ch in environ.get('CHANNELS', '-100').split()]
 
 # Logging & Storage Channels
-LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-1004419718549'))            # General activity & error logs
+LOG_CHANNEL = int(environ.get('LOG_CHANNEL', '-1005912952151'))            # General activity & error logs
 BIN_CHANNEL = int(environ.get('BIN_CHANNEL', '-1003934518939'))            # File storage / binary cache channel
-PREMIUM_LOGS = int(environ.get('PREMIUM_LOGS', '-1003994332566'))          # Premium subscription logs
+PREMIUM_LOGS = int(environ.get('PREMIUM_LOGS', '-1005935155568'))          # Premium subscription logs
 DELETE_CHANNELS = [int(dch) if id_pattern.search(dch) else dch for dch in environ.get('DELETE_CHANNELS', '-100').split()]
 
 # Support Group & Request Channel
@@ -62,10 +62,10 @@ SUPPORT_CHAT = environ.get('SUPPORT_CHAT', 'https://t.me/')
 
 reqst_channel = environ.get('REQST_CHANNEL_ID', '-100')
 REQST_CHANNEL = int(reqst_channel) if reqst_channel and id_pattern.search(reqst_channel) else None
-INDEX_REQ_CHANNEL = int(environ.get('INDEX_REQ_CHANNEL', -1003775721605))
+INDEX_REQ_CHANNEL = int(environ.get('INDEX_REQ_CHANNEL',-1006004867149))
 
 # Force Subscription Channels (Users must join these before using the bot)
-auth_req_channels = environ.get("AUTH_REQ_CHANNELS", "-1004348619210 -1005889503743")
+auth_req_channels = environ.get("AUTH_REQ_CHANNELS", "-1005889503743")
 auth_channels = environ.get("AUTH_CHANNELS", "ID: -100")
 AUTH_REQ_CHANNELS = [int(ch) for ch in auth_req_channels.split() if ch and id_pattern.match(ch)]
 AUTH_CHANNELS = [int(ch) for ch in auth_channels.split() if ch and id_pattern.match(ch)]
